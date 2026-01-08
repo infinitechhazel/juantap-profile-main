@@ -139,10 +139,10 @@ export function TemplateCard({ template, user }: TemplateCardProps) {
         <div className="flex items-center justify-between w-full">
           {/* 👤 Author Info */}
           <div className="flex items-center gap-2">
-            {template.user?.avatar_url ? ( 
+            {user?.avatar_url ? ( 
               <img
-                src={template.user.avatar_url}
-                alt={template.user.name || "Author"}
+                src={user?.avatar_url}
+                alt={user?.name || "Author"}
                 className="w-6 h-6 rounded-full object-cover"
                 onError={(e) => {
                   e.currentTarget.onerror = null;

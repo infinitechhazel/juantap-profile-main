@@ -394,7 +394,7 @@ export default function EditProfilePage() {
                           ? // if backend returned a full URL use it, otherwise use storage path
                             (profile.profile_image.startsWith("http")
                               ? profile.profile_image
-                              : `${process.env.NEXT_PUBLIC_IMAGE_URL}/${profile.profile_image}`)
+                              : `${process.env.NEXT_PUBLIC_IMAGE_URL}/storage/${profile.profile_image}`)
                           : "/avatar.png")
                       }
                     />

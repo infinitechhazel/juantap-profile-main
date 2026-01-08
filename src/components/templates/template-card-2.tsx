@@ -145,7 +145,6 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
-
   return (
     <div
       className="w-full flex justify-center p-6"

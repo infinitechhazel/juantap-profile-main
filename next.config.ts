@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
   eslint: {
@@ -8,20 +8,25 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    domains: ['juantap.info', "localhost"],
+    domains: ["juantap.info", "localhost"],
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'juantap.info',
-        pathname: '/avatars/**',
+        protocol: "https",
+        hostname: "juantap.info",
+        pathname: "/avatars/**",
       },
       {
-        protocol: 'https',
-        hostname: 'juantap.info',
-        pathname: '/defaults/**',
+        protocol: "https",
+        hostname: "juantap.info",
+        pathname: "/defaults/**",
+      },
+      {
+        protocol: "https",
+        hostname: "juantap.info",
+        pathname: "/storage/**",
       },
     ],
   },
-};
+}
 
-export default nextConfig;
+export default nextConfig

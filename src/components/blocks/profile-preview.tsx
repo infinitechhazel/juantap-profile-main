@@ -1,42 +1,33 @@
-"use client";
+"use client"
 
-import { useEffect, useState } from "react";
-import api from "@/lib/axios";
-import { Button } from "@/components/ui/button";
-import { QRCodeCanvas } from "qrcode.react"; 
-import {
-  Facebook,
-  Instagram,
-  Twitter,
-  Linkedin,
-  Github,
-  Youtube,
-  Music,
-  Globe,
-  User,
-} from "lucide-react";
+import { useEffect, useState } from "react"
+import api from "@/lib/axios"
+import { Button } from "@/components/ui/button"
+import { QRCodeCanvas } from "qrcode.react"
+import { Facebook, Instagram, Twitter, Linkedin, Github, Youtube, Music, Globe, User, UserIcon } from "lucide-react"
 
 interface SocialLink {
-  id: string;
-  platform: string;
-  url: string;
-  username?: string;
-  isVisible: boolean;
+  id: string
+  platform: string
+  url: string
+  username?: string
+  isVisible: boolean
 }
 
 interface UserData {
-  id: number;
-  name: string;
-  email: string;
-  username: string;
-  profile_image?: string;
+  id: number
+  name: string
+  email: string
+  username: string
+  avatar_url?: string
+  profile_image?: string
   profile?: {
-    socialLinks?: SocialLink[];
-  };
+    socialLinks?: SocialLink[]
+  }
 }
 
 export function ProfilePreview() {
-  const [user, setUser] = useState<UserData | null>(null); 
+  const [user, setUser] = useState<UserData | null>(null)
 
   const socialIconMap: Record<string, JSX.Element> = {
     facebook: <Facebook size={14} />,
@@ -46,39 +37,37 @@ export function ProfilePreview() {
     github: <Github size={14} />,
     youtube: <Youtube size={14} />,
     tiktok: <Music size={14} />,
-  };
+  }
 
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const res = await api.get("/user");
-        setUser(res.data);
+        const res = await api.get("/user")
+        setUser(res.data)
       } catch (error) {
-        console.error("Failed to fetch user", error);
+        console.error("Failed to fetch user", error)
       }
-    };
-    fetchUser();
-  }, []);
+    }
+    fetchUser()
+  }, [])
 
   if (!user) {
-    return (
-      <div className="text-center text-sm text-gray-500">
-        Loading user data...
-      </div>
-    );
+    return <div className="text-center text-sm text-gray-500">Loading user data...</div>
   }
 
-  const visibleLinks =
-    user.profile?.socialLinks?.filter((link) => link.isVisible) || []; 
-
+  const visibleLinks = user.profile?.socialLinks?.filter((link) => link.isVisible) || []
   return (
     <div className="relative">
       <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md mx-auto border">
         {/* Profile Icon (Default User Icon) */}
         <div className="flex items-center space-x-3 mb-6">
           <div className="w-16 h-16 rounded-full border flex items-center justify-center bg-gray-100">
-            <User size={32} className="text-gray-500" />
-          </div> 
+            {user.avatar_url ? (
+              <img src={user.avatar_url} alt={user.name} className="w-full h-full object-cover rounded-full" />
+            ) : (
+              <UserIcon size={48} className="text-gray-400" />
+            )}
+          </div>
           <div>
             <h3 className="font-semibold text-lg">{user.name}</h3>
             <p className="text-gray-500">{user.email}</p>
@@ -89,8 +78,8 @@ export function ProfilePreview() {
         {visibleLinks.length > 0 && (
           <div className="grid grid-cols-3 gap-3 mb-6">
             {visibleLinks.map((link) => {
-              const key = link.platform?.toLowerCase() || "";
-              const icon = socialIconMap[key] || <Globe size={14} />; 
+              const key = link.platform?.toLowerCase() || ""
+              const icon = socialIconMap[key] || <Globe size={14} />
               return (
                 <Button
                   key={link.id}
@@ -102,19 +91,16 @@ export function ProfilePreview() {
                   {icon}
                   {link.platform}
                 </Button>
-              ); 
+              )
             })}
           </div>
         )}
 
         {/* QR Code */}
         <div className="flex justify-center">
-          <QRCodeCanvas
-            value={`${process.env.NEXT_PUBLIC_FRONTEND_URL}/${user.username}`}
-            size={128}
-          />
+          <QRCodeCanvas value={`${process.env.NEXT_PUBLIC_FRONTEND_URL}/${user.username}`} size={128} />
         </div>
       </div>
     </div>
-  ); 
+  )
 }

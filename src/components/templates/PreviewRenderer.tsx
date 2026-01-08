@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import React, { useState } from "react";
+import React, { useState } from "react"
 import {
   Mail,
   Globe,
@@ -19,61 +19,51 @@ import {
   MessageCircle,
   MapPin,
   Phone,
-} from "lucide-react";
-import { User as UserIcon } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { QRCodeSVG } from "qrcode.react";
-import type { Template, User } from "@/types/template";
-import { toast } from "sonner";
+} from "lucide-react"
+import { User as UserIcon } from "lucide-react"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Button } from "@/components/ui/button"
+import { QRCodeSVG } from "qrcode.react"
+import type { Template, User } from "@/types/template"
+import { toast } from "sonner"
 
 interface SocialLink {
-  id: string;
-  platform: string;
-  username: string;
-  url: string;
+  id: string
+  platform: string
+  username: string
+  url: string
 }
 
 interface PreviewRendererProps {
-  template: Template;
-  user?: User;
+  template: Template
+  user?: User
 }
 
-export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
-  template,
-  user,
-}) => {
-  const [isQRModalOpen, setIsQRModalOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [avatarError, setAvatarError] = useState(false);
-  const profileUrl = `${process.env.NEXT_PUBLIC_FRONTEND_URL}/${
-    user?.username || ""
-  }`;
+export const PreviewRenderer: React.FC<PreviewRendererProps> = ({ template, user }) => {
+  const [isQRModalOpen, setIsQRModalOpen] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const [avatarError, setAvatarError] = useState(false)
+  const profileUrl = `${process.env.NEXT_PUBLIC_FRONTEND_URL}/${user?.username || ""}`
 
   const downloadQR = () => {
-    const svg = document.querySelector<SVGSVGElement>("#qr-code-svg");
-    if (!svg) return;
+    const svg = document.querySelector<SVGSVGElement>("#qr-code-svg")
+    if (!svg) return
 
-    const svgData = new XMLSerializer().serializeToString(svg);
-    const canvas = document.createElement("canvas");
-    const ctx = canvas.getContext("2d");
-    const img = new Image();
+    const svgData = new XMLSerializer().serializeToString(svg)
+    const canvas = document.createElement("canvas")
+    const ctx = canvas.getContext("2d")
+    const img = new Image()
     img.onload = () => {
-      canvas.width = img.width;
-      canvas.height = img.height;
-      ctx?.drawImage(img, 0, 0);
-      const link = document.createElement("a");
-      link.download = `${user?.username || "profile"}-qr.jpg`;
-      link.href = canvas.toDataURL("image/jpeg");
-      link.click();
-    };
-    img.src = `data:image/svg+xml;base64,${btoa(svgData)}`;
-  };
+      canvas.width = img.width
+      canvas.height = img.height
+      ctx?.drawImage(img, 0, 0)
+      const link = document.createElement("a")
+      link.download = `${user?.username || "profile"}-qr.jpg`
+      link.href = canvas.toDataURL("image/jpeg")
+      link.click()
+    }
+    img.src = `data:image/svg+xml;base64,${btoa(svgData)}`
+  }
 
   const socialIconMap: Record<string, React.ReactNode> = {
     facebook: <Facebook size={16} />,
@@ -85,18 +75,18 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
     tiktok: <Music size={16} />,
     telegram: <Send size={16} />,
     viber: <MessageCircle size={16} />,
-  };
+  }
 
   const copyUrl = () => {
-    navigator.clipboard.writeText(profileUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+    navigator.clipboard.writeText(profileUrl)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
 
   const handleCopy = (text: string) => {
-    navigator.clipboard.writeText(text);
-    toast.success("Copied!");
-  };
+    navigator.clipboard.writeText(text)
+    toast.success("Copied!")
+  }
 
   const handleShare = async () => {
     if (navigator.share) {
@@ -105,22 +95,19 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
           title: template?.name ?? "My Profile",
           text: template?.description ?? "",
           url: profileUrl,
-        });
+        })
       } catch (err) {
-        console.error("Error sharing:", err);
+        console.error("Error sharing:", err)
       }
     } else {
-      alert("Sharing not supported.");
+      alert("Sharing not supported.")
     }
-  };
+  }
 
-  const avatarUrl = user?.avatar_url || null;
+  const avatarUrl = user?.avatar_url || null
 
   return (
-    <div
-      className="w-full flex justify-center p-5"
-      style={{ backgroundColor: "#f9fafb" }}
-    >
+    <div className="w-full flex justify-center p-5" style={{ backgroundColor: "#f9fafb" }}>
       <div
         className="w-full max-w-lg shadow-lg rounded-2xl overflow-hidden flex flex-col"
         style={{
@@ -138,19 +125,11 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
 
         {/* Avatar & Bio */}
         <div className="relative flex flex-col items-center mt-6 px-6">
-          <div className="w-24 h-24 rounded-full border-4 border-white shadow-lg overflow-hidden bg-white/20 -mt-12">
-            {template.user?.avatar_url ? (
-              <img
-                src={template.user.avatar_url}
-                alt={template.user.name || "Author"}
-                className="w-6 h-6 rounded-full object-cover"
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.style.display = "none"; // hide broken image
-                }}
-              />
+          <div className="w-24 h-24 rounded-full border-4 border-white shadow-lg overflow-hidden bg-white/20 -mt-12 flex items-center justify-center">
+            {avatarUrl ? (
+              <img src={avatarUrl || user?.avatar_url} alt={template?.user?.name || "Author"} className="w-full h-full object-cover rounded-full" />
             ) : (
-              <UserIcon size={24} className="text-gray-400" />
+              <UserIcon size={48} className="text-gray-400" />
             )}
           </div>
 
@@ -198,19 +177,11 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
                 fontFamily: template?.fonts?.body,
               }}
             >
-              <div
-                className="flex items-center gap-2"
-                style={{ color: template?.colors?.text }}
-              >
-                <Mail size={16} style={{ color: template?.colors?.accent }} />{" "}
-                {user.email}
+              <div className="flex items-center gap-2" style={{ color: template?.colors?.text }}>
+                <Mail size={16} style={{ color: template?.colors?.accent }} /> {user.email}
               </div>
 
-              <button
-                className="hover:opacity-70"
-                style={{ color: template?.colors?.secondary }}
-                onClick={() => handleCopy(user.email)}
-              >
+              <button className="hover:opacity-70" style={{ color: template?.colors?.secondary }} onClick={() => handleCopy(user.email)}>
                 <Copy size={16} />
               </button>
             </div>
@@ -225,19 +196,11 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
                 fontFamily: template?.fonts?.body,
               }}
             >
-              <div
-                className="flex items-center gap-2"
-                style={{ color: template?.colors?.text }}
-              >
-                <Phone size={16} style={{ color: template?.colors?.accent }} />{" "}
-                {user.profile.phone}
+              <div className="flex items-center gap-2" style={{ color: template?.colors?.text }}>
+                <Phone size={16} style={{ color: template?.colors?.accent }} /> {user.profile.phone}
               </div>
 
-              <button
-                className="hover:opacity-70"
-                style={{ color: template?.colors?.secondary }}
-                onClick={() => handleCopy(user.profile.phone)}
-              >
+              <button className="hover:opacity-70" style={{ color: template?.colors?.secondary }} onClick={() => handleCopy(user.profile.phone)}>
                 <Copy size={16} />
               </button>
             </div>
@@ -252,26 +215,14 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
                 fontFamily: template?.fonts?.body,
               }}
             >
-              <div
-                className="flex items-center gap-2"
-                style={{ color: template?.colors?.text }}
-              >
+              <div className="flex items-center gap-2" style={{ color: template?.colors?.text }}>
                 <Globe size={16} style={{ color: template?.colors?.accent }} />
 
-                <a
-                  href={user.profile.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline hover:opacity-70"
-                >
+                <a href={user.profile.website} target="_blank" rel="noopener noreferrer" className="underline hover:opacity-70">
                   {user.profile.website}
                 </a>
               </div>
-              <button
-                className="hover:opacity-70"
-                style={{ color: template?.colors?.secondary }}
-                onClick={() => handleCopy(user.profile.website)}
-              >
+              <button className="hover:opacity-70" style={{ color: template?.colors?.secondary }} onClick={() => handleCopy(user.profile.website)}>
                 <Copy size={16} />
               </button>
             </div>
@@ -286,19 +237,11 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
                 fontFamily: template?.fonts?.body,
               }}
             >
-              <div
-                className="flex items-center gap-2"
-                style={{ color: template?.colors?.text }}
-              >
-                <MapPin size={16} style={{ color: template?.colors?.accent }} />{" "}
-                {user.profile.location}
+              <div className="flex items-center gap-2" style={{ color: template?.colors?.text }}>
+                <MapPin size={16} style={{ color: template?.colors?.accent }} /> {user.profile.location}
               </div>
 
-              <button
-                className="hover:opacity-70"
-                style={{ color: template?.colors?.secondary }}
-                onClick={() => handleCopy(user.profile.location)}
-              >
+              <button className="hover:opacity-70" style={{ color: template?.colors?.secondary }} onClick={() => handleCopy(user.profile.location)}>
                 <Copy size={16} />
               </button>
             </div>
@@ -306,53 +249,46 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
         </div>
 
         {/* Social Links */}
-        {user?.profile?.socialLinks &&
-          user?.profile?.socialLinks?.length > 0 && (
-            <div className="px-6 pb-6">
-              <h2
-                className="text-sm font-semibold uppercase mb-3"
-                style={{
-                  color: template?.colors?.secondary,
-                  fontFamily: template?.fonts?.heading,
-                }}
-              >
-                Connect with me
-              </h2>
+        {user?.profile?.socialLinks && user?.profile?.socialLinks?.length > 0 && (
+          <div className="px-6 pb-6">
+            <h2
+              className="text-sm font-semibold uppercase mb-3"
+              style={{
+                color: template?.colors?.secondary,
+                fontFamily: template?.fonts?.heading,
+              }}
+            >
+              Connect with me
+            </h2>
 
-              <div className="grid grid-cols-2 gap-3">
-                {user?.profile?.socialLinks
-                  ?.filter(
-                    (link) => link.isVisible === true || link.isVisible === 1
+            <div className="grid grid-cols-2 gap-3">
+              {user?.profile?.socialLinks
+                ?.filter((link) => link.isVisible === true || link.isVisible === 1)
+
+                .map((link: SocialLink) => {
+                  const platformKey = link.platform?.toLowerCase()
+                  const icon = socialIconMap[platformKey] || <Globe size={14} />
+                  return (
+                    <a
+                      key={link.id}
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-2 rounded-lg p-2 text-sm hover:opacity-80 transition"
+                      style={{
+                        backgroundColor: `${template?.colors?.accent}15`,
+                        color: template?.colors?.text,
+                        fontFamily: template?.fonts?.body,
+                      }}
+                    >
+                      <span style={{ color: template?.colors?.accent }}>{icon}</span>
+                      <span>{link.username}</span>
+                    </a>
                   )
-
-                  .map((link: SocialLink) => {
-                    const platformKey = link.platform?.toLowerCase();
-                    const icon = socialIconMap[platformKey] || (
-                      <Globe size={14} />
-                    );
-                    return (
-                      <a
-                        key={link.id}
-                        href={link.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center gap-2 rounded-lg p-2 text-sm hover:opacity-80 transition"
-                        style={{
-                          backgroundColor: `${template?.colors?.accent}15`,
-                          color: template?.colors?.text,
-                          fontFamily: template?.fonts?.body,
-                        }}
-                      >
-                        <span style={{ color: template?.colors?.accent }}>
-                          {icon}
-                        </span>
-                        <span>{link.username}</span>
-                      </a>
-                    );
-                  })}
-              </div>
+                })}
             </div>
-          )}
+          </div>
+        )}
 
         {/* Bottom Actions */}
         <div
@@ -368,11 +304,7 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
             className="flex flex-col items-center text-sm hover:opacity-70"
             style={{ color: template?.colors?.text }}
           >
-            <QrCode
-              className="w-5 h-5 mb-1"
-              style={{ color: template?.colors?.accent }}
-            />{" "}
-            QR Code
+            <QrCode className="w-5 h-5 mb-1" style={{ color: template?.colors?.accent }} /> QR Code
           </button>
 
           <button
@@ -386,11 +318,7 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
             className="flex flex-col items-center text-sm hover:opacity-70"
             style={{ color: template?.colors?.text }}
           >
-            <Share2
-              className="w-5 h-5 mb-1"
-              style={{ color: template?.colors?.accent }}
-            />{" "}
-            Share
+            <Share2 className="w-5 h-5 mb-1" style={{ color: template?.colors?.accent }} /> Share
           </button>
         </div>
       </div>
@@ -400,8 +328,7 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <QrCode className="w-5 h-5" /> QR Code for{" "}
-              {user?.name || "Anonymous"}
+              <QrCode className="w-5 h-5" /> QR Code for {user?.name || "Anonymous"}
             </DialogTitle>
           </DialogHeader>
 
@@ -415,9 +342,7 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
               <p className="text-sm text-gray-600 mb-2">Profile URL:</p>
 
               <div className="flex items-center justify-between">
-                <code className="text-sm text-gray-800 truncate flex-1 mr-2">
-                  {profileUrl}
-                </code>
+                <code className="text-sm text-gray-800 truncate flex-1 mr-2">{profileUrl}</code>
 
                 <Button variant="ghost" size="sm" onClick={copyUrl}>
                   {copied ? "Copied!" : "Copy"}
@@ -436,5 +361,5 @@ export const PreviewRenderer: React.FC<PreviewRendererProps> = ({
         </DialogContent>
       </Dialog>
     </div>
-  );
-}; 
+  )
+}
